@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "nodemon --exec \"npm run start\" --ext ts --watch src",
-    "start": "tsc && node dist/server.js"
+    "start": "tsc && node dist/index.js"
   },
   "keywords": [],
   "author": "",
