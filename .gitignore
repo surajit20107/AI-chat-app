@@ -1,0 +1,7 @@
+node_modules
+.replit
+.env
+.env.test
+.env.local
+.agents
+.cache
