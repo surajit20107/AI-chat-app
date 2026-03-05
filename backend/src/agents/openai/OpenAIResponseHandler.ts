@@ -90,9 +90,9 @@ export class OpenAIResponseHandler {
         }
         if (toolOutputs.length > 0) {
           currentStream = this.openai.beta.threads.runs.submitToolOutputsStream(
+            this.openaiThread.id,
             this.run_id,
             {
-              thread_id: this.openaiThread.id,
               tool_outputs: toolOutputs,
             },
           );
