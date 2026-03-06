@@ -76,12 +76,13 @@ const AuthenticatedCore = ({ user, onLogout }: AuthenticatedAppProps) => {
       });
 
       // 3. Connect the AI agent
-      const response = await fetch(`${backendUrl}/start-ai-agent`, {
+      const response = await fetch(`${backendUrl}/agent/init`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          channel_id: newChannel.id,
-          channel_type: "messaging",
+          userId: user.id,
+          channelId: newChannel.id,
+          channelType: "messaging",
         }),
       });
 
