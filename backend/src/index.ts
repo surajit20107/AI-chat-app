@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import "dotenv/config";
+import { serverClient } from "./serverClient";
 
 const app = express();
 
@@ -17,6 +18,15 @@ app.get("/", (_, res) => {
     }
   })
 })
+
+app.post("/token", (req, res) => {
+  const { userId } = req.body;
+  if (!userId) {
+    return res.status(400).json({ message: "userId is required" });
+  }
+  const token = serverClient.createToken(userId);
+  res.status(200).json({ token });
+});
 
 const port = process.env.PORT || 3000;
 
